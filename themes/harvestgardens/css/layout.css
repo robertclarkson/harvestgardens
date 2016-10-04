@@ -1,0 +1,52 @@
+.navbar-default,
+#footerwrap {
+	background-color: #1c6142;
+}
+
+
+.banner-image {
+	height: 50vh;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.showOnClickContainer {
+	display: none;
+}
+
+.content {
+	padding:30px 0;
+}
+
+.tpl6 .dmbutton {
+    display: inline-block;
+    margin: 60px 5px 20px 5px;
+    font-size: 13px;
+}
+
+.ekko-lightbox-nav-overlay a:empty {
+	top:50%;
+}
+
+.banner-image .overlap {
+    position: absolute;
+    width: 100%;
+    top: 30%;
+}
+
+.banner-image .overlay {
+	border-top:solid 4px #1c6142; 
+	background-color: rgba(255,255,255,0.85);
+	padding-top: 10px;
+	padding-bottom: 30px;
+}
+
+.banner-image .overlay * {
+	
+}
+
+
+footer a {
+	color: #fff;
+}
