@@ -71,4 +71,8 @@ class Page_Controller extends ContentController {
 		return $page::get()->first();
 	}
 
+	public function BlogPosts() {
+		return BlogPost::get()->sort('PublishDate DESC');
+	}
+
 }

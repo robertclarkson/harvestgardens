@@ -24,6 +24,9 @@
 			<ul class="dropdown-menu">
 				<% if Member.CurrentUser %>
 					<li><a href="Security/logout">Logout</a></li>
+					<% if Member.CurrentUser.inGroup(Administrators) %>
+						<li><a href="admin">Admin</a></li>
+					<% end_if %>
 				<% else %>
 					<li><a href="Security/login">Login</a></li>
 					<li><a href="$GetOne(MemberProfilePage).Link">Register</a></li>

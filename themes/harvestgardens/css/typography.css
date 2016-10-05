@@ -58,12 +58,12 @@ body {
 /* LINKS */
 .typography a, 
 .typography a.intro {
-    color: #B80000;
+    color: #1c6142;
     text-decoration: none;
 }
   .typography a:hover { 
-    color: #D80000;
-    border-bottom: 1px dashed #B80000;
+    color: #1c6142;
+    border-bottom: 1px solid #1c6142;
   }
   .typography a:focus { }
 
