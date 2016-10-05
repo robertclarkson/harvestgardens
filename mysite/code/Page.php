@@ -53,6 +53,7 @@ class Page_Controller extends ContentController {
 		Requirements::themedCSS('ekko-lightbox.min');
 		Requirements::themedCSS('hoverex-all');
 		Requirements::themedCSS('font-awesome.min');
+		Requirements::themedCSS('typography');
 		Requirements::themedCSS('layout');
 
 		Requirements::javascript($this->ThemeDir().'/js/jquery-3.1.1.min.js');
@@ -64,6 +65,10 @@ class Page_Controller extends ContentController {
 		Requirements::javascript($this->ThemeDir().'/js/ekko-lightbox.min.js');
 	  	Requirements::javascript($this->ThemeDir().'/js/jquery.isotope.min.js');
 	  	Requirements::javascript($this->ThemeDir().'/js/scripts.js');
+	}
+
+	public function GetOne($page) {
+		return $page::get()->first();
 	}
 
 }

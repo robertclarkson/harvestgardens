@@ -12,5 +12,9 @@ class UserFormsExtension extends DataExtension {
 			}
 		}	
 	}
+
+	public function updateForm(){
+		$this->owner->enableSpamProtection();
+	}
 	
 }

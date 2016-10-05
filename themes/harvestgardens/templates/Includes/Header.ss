@@ -9,7 +9,13 @@
 	        <span class="icon-bar"></span>
 	        <span class="icon-bar"></span>
 	      </button>
-	      <a class="navbar-brand" href="$BaseHref">$SiteConfig.Title</a>
+	      <a class="logo navbar-brand" href="$BaseHref">
+	      	<img class="logo" src="$SiteConfig.Logo.Filename" /> 
+	      </a>
+	      <a class="navbar-brand title" href="$BaseHref">
+	      	$SiteConfig.Title<br />
+	      	$SiteConfig.Tagline
+	      </a>
 	    </div>
 	    <% if $Menu(1) %>
 	    <div class="navbar-collapse collapse navbar-right">

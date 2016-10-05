@@ -23,3 +23,5 @@ _ss_environment.php
 /segment-field/
 /sortablefile/
 /tagfield/
+/nocaptcha/
+/spamprotection/

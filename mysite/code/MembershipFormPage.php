@@ -49,7 +49,7 @@ class MembershipFormPage_Controller extends UserDefinedForm_Controller {
 	}
 
 	public function index() {
-		if(!Member::currentUserID()) {
+		if(!Member::currentUser()) {
 			return $this->customise(
 				array('Title' => '', 
 					'Content' => DBField::create_field('HTMLText', $this->NotLoggedInContent),

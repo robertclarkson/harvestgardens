@@ -33,41 +33,15 @@ body {
     line-height: 20px; /* If you change the font-size make sure you change the line-height value as well - the usual ratio is around 1.5 (font-size x 1.5 = line-height) */
     margin-bottom: 20px;
     color: #333333;
-    font-family: Arial, Helvetica, sans-serif;
 }
   body a { text-decoration: none; } /* this removes the underline from all links */
   body a:link { -webkit-tap-highlight-color: #b80000 } /* this sets the highlight color when links are tapped on Safari (browser) on iPhone */
 
 
-/* HEADERS */
-.typography h1,
-.typography h2,
-.typography h3,
-.typography h4,
-.typography h5,
-.typography h6 {
-    font-weight: normal;
-    margin-bottom: 10px;
-    color: #444;
-}
-.typography h1 {
-  font-size: 36px;
-  line-height: 45px;
-  margin: 0 0 25px 0;
-  border-bottom: 1px solid #e5e5e5;
-  padding-bottom: 5px;
-}
-.typography h2 { font-size: 28px; line-height: 35px; margin-bottom: 15px; }
-.typography h3 { font-size: 22px; line-height: 30px; margin-bottom: 10px; }
-.typography h4 { font-size: 18px; line-height: 25px; margin-bottom: 5px; }
-.typography h5 { font-size: 16px; line-height: 20px; margin-bottom: 5px; }
-.typography h6 { font-size: 14px; line-height: 20px; font-weight: bold; margin-bottom: 5px; }
-
 
 /* PARAGRAGHS */
 .typography  p { font-size: 13px; line-height: 20px; margin: 0 0 20px; }
   .typography .intro {
-      font-family: "CamboRegular", Georgia, "Times New Roman", Times, serif;
       font-size: 22px;
       line-height: 32px;
       margin-bottom: 20px;
@@ -225,7 +199,6 @@ body {
 -------------------------------------------- */
 .typography blockquote {
   background: transparent url(../images/blockquote.png) no-repeat 0px 6px;
-  font-family: "CamboRegular", Georgia, "Times New Roman", Times, serif;
   color: #777;
   display: block;
   font-style: italic;

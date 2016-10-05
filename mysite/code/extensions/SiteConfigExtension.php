@@ -19,8 +19,8 @@ class SiteConfigExtension extends DataExtension {
 
 	);
 
-	public static $has_many = array(
-        'SmartTiles' => 'SmartTile'
+	public static $has_one = array(
+        'Logo' => 'Image'
     );
 
 	public function updateCMSFields(FieldList $fields) {
@@ -33,6 +33,7 @@ class SiteConfigExtension extends DataExtension {
 		$fields->addFieldToTab('Root.Main', new TextareaField('GoogleAnalytics'));
 
 		$fields->addFieldToTab('Root.Main', new TextField('Facebook'));
+		$fields->addFieldToTab('Root.Main', new UploadField('Logo'));
 		// $fields->addFieldToTab('Root.Main', new TextField('Twitter'));
 		// $fields->addFieldToTab('Root.Main', new TextField('Youtube'));
 
