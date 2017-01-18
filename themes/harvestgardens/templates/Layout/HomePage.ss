@@ -8,6 +8,7 @@
 					<% if UpcomingEvents %>
 						<% loop UpcomingEvents %>
 							<h3><a href="$Link">$Title</a> <small>$EventDate.Format(jS M Y) </small></h3> 
+							<p>$Content.FirstSentence <a href="$Link">Read More &gt;</a></p>
 						<% end_loop %>
 					<% else %>
 						<p>No upcoming events scheduled</p>
