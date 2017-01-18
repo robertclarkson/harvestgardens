@@ -3,7 +3,7 @@
 	<div class="banner-image" style="background-image:url('$Image.Filename');"></div>
 <% end_if %>
 <div class="container content">
-	<article>
+	<article class="col-xs-12">
 		<h1>
 			<% if $ArchiveYear %>
 				<%t Blog.Archive 'Archive' %>:
@@ -23,11 +23,12 @@
 			<% end_if %>
 		</h1>
 
-		<div class="content">$Content</div>
+		<div class="">$Content</div>
 
 		<% if $PaginatedList.Exists %>
 			<% loop $PaginatedList %>
 				<% include PostSummary %>
+				<hr />
 			<% end_loop %>
 		<% else %>
 			<p><%t Blog.NoPosts 'There are no posts' %></p>
