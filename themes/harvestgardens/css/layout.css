@@ -15,6 +15,7 @@ a:hover, a:focus {
 
 
 .banner-image {
+	position: relative;
 	height: 50vh;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -42,7 +43,7 @@ a:hover, a:focus {
 .banner-image .overlap {
     position: absolute;
     width: 100%;
-    top: 30%;
+    bottom: 10%;
 }
 
 .banner-image .overlay {
@@ -55,6 +56,20 @@ a:hover, a:focus {
 .banner-image .overlay * {
 	
 }
+
+/*.banner-image .overlay {
+	color: #fff;
+	background-image:url('../images/potato.png');
+	background-size: contain;
+	background-repeat: no-repeat;
+	padding:40px 60px 60px 60px;
+}
+
+.banner-image .overlay * {
+	color: #fff;
+	background-color: rgba(0,0,0,0.5);
+	padding: 0 10px;
+}*/
 
 .logo {
 	padding:0px;
@@ -74,6 +89,12 @@ img.logo {
     background-color: #f2dede;
     border-color: #ebccd1;
 }
+
+.navbar-default .navbar-brand:focus, 
+.navbar-default .navbar-brand:hover {
+	color: #fff;
+}
+
 
 footer a {
 	color: #fff;

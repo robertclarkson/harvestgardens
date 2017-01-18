@@ -4,7 +4,14 @@
 		<div class="overlap">
 			<div class="container">
 				<div class=" col-sm-5 overlay">
-					$Overlay
+					<h2>Upcoming Events</h2>
+					<% if UpcomingEvents %>
+						<% loop UpcomingEvents %>
+							<h3><a href="$Link">$Title</a> <small>$EventDate.Format(jS M Y) </small></h3> 
+						<% end_loop %>
+					<% else %>
+						<p>No upcoming events scheduled</p>
+					<% end_if %>
 				</div>
 			</div>
 		</div>

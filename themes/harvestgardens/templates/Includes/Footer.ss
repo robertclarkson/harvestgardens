@@ -34,6 +34,7 @@
 		 		</div>
 		 	
 		 	</div><!--/row -->
+		 	<p><small><a href="http://robertclarkson.net">Website donated by Robert Clarkson</a></small></p>
 		</div><!--/container -->
 	</div><!--/footerwrap -->
 </footer>

@@ -75,4 +75,8 @@ class Page_Controller extends ContentController {
 		return BlogPost::get()->sort('PublishDate DESC');
 	}
 
+	public function UpcomingEvents() {
+		return Event::get()->filter('EventDate:GreaterThan', 'NOW')->sort('EventDate ASC');
+	}
+
 }

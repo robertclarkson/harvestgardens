@@ -25,3 +25,14 @@ _ss_environment.php
 /tagfield/
 /nocaptcha/
 /spamprotection/
+/timepickerfield/
+
+
+
+.editorconfig
+README.md
+favicon.ico
+index.php
+install-frameworkmissing.html
+install.php
+web.config
