@@ -2,11 +2,6 @@
 
 	$(document).ready(function(){
 		
-		
-		$('.showOnClick a').click(function(){
-			$('.showOnClickContainer').toggle('fast');
-		});
-
 		$(document).on('click', '[data-toggle="lightbox"]', function(event) {
 		    event.preventDefault();
 		    $(this).ekkoLightbox();
