@@ -29,7 +29,6 @@
 					<% end_if %>
 				<% else %>
 					<li><a href="Security/login">Login</a></li>
-					<li><a href="$GetOne(MemberProfilePage).Link">Register</a></li>
 				<% end_if %>
 			</ul>
 		</li>
