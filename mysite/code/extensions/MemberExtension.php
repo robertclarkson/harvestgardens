@@ -1,14 +1,21 @@
 <?php 
 
 class MemberExtension extends DataExtension {
+	public static $db = [
+		'Address' => 'Text',
+		'Phone' => 'Varchar(127)',
+		'AgeGroup' => 'Enum("Under 25,25 to 40,4+")',
+		'JoinReason' => 'Text',
+		'Skills' => 'Text',
+		'VoluntaryDonation' => 'Varchar(127)'
 
+	];
 
 	public static $summary_fields = [
 		'FirstName',
 		'Surname',
 		'Email',
 		'ListGroups',
-		'getSubmissions.Count'
 	];
 
 	public function getSubmissions() {
