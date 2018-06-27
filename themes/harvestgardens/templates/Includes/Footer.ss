@@ -34,7 +34,7 @@
 		 		</div>
 		 	
 		 	</div><!--/row -->
-		 	<p><small><a href="http://robertclarkson.net">Website donated by Robert Clarkson</a></small></p>
+		 	<p><small><a href="https://onesandzeros.nz">Website donated by Ones and Zeros</a></small></p>
 		</div><!--/container -->
 	</div><!--/footerwrap -->
 </footer>
