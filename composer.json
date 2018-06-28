@@ -3,20 +3,21 @@
 	"description": "The SilverStripe Framework Installer",
 	"require": {
 		"php": ">=5.3.3",
-		"silverstripe/cms": "3.4.1",
-		"silverstripe/framework": "3.4.1",
-		"silverstripe/reports": "3.4.1",
-		"silverstripe/siteconfig": "3.4.1",
-		"silverstripe-themes/simple": "3.1.*",
-		"silverstripe/userforms": "^4.1",
-		"silverstripe-australia/memberprofiles": "^1.2",
-		"bummzack/sortablefile": "^1.2",
-		"silverstripe/blog": "^2.4",
-		"undefinedoffset/silverstripe-nocaptcha": "^0.2.0",
-		"silverstripe/timepickerfield": "^1.0"
+        "silverstripe/cms": "3.7.0@stable",
+        "silverstripe/framework": "3.7.0@stable",
+        "silverstripe/reports": "3.7.0@stable",
+        "silverstripe/siteconfig": "3.7.0@stable",
+        "silverstripe-themes/simple": "3.1.*",
+		"silverstripe/userforms": "4.*",
+		"silverstripe-australia/memberprofiles": "~2.0",
+		"bummzack/sortablefile": "1.*",
+		"silverstripe/blog": "2.*",
+		"silverstripe/spamprotection": "2.*",
+        "undefinedoffset/silverstripe-nocaptcha": "1.*",
+		"silverstripe/timepickerfield": "~1.0"
 	},
 	"require-dev": {
-		"phpunit/PHPUnit": "~3.7@stable"
+		"phpunit/phpunit": "^3 || ^4 || ^5"
 	},
 	"config": {
 		"process-timeout": 600
