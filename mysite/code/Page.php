@@ -79,4 +79,25 @@ class Page_Controller extends ContentController {
 		return Event::get()->filter('EventDate:GreaterThan', 'NOW')->sort('EventDate ASC');
 	}
 
+	public function StatusMessage() {
+        if($message = Session::get('ActionMessage')){
+        	$status = Session::get('ActionStatus');
+            Session::clear('ActionStatus');
+            Session::clear('ActionMessage');
+            
+            $data = new ArrayData(array(
+                'Message' => $message, 
+                'Status' => $status
+            ));
+
+            return $data->renderWith('Includes/StatusMessage');
+        }
+        return false;
+	}
+
+	public function setSessionMessage($status = null, $message = null){
+        Session::set('ActionStatus', $status);
+        Session::set('ActionMessage', $message);
+    }
+
 }

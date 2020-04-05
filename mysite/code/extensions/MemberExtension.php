@@ -11,6 +11,10 @@ class MemberExtension extends DataExtension {
 
 	];
 
+	private static $has_many = [
+		'Votes' => 'Vote'
+	];
+
 	public static $summary_fields = [
 		'FirstName',
 		'Surname',

@@ -1,0 +1,14 @@
+<?php
+
+class QnA extends DataObject {
+	
+	private static $db = [
+		'Question' => 'Varchar(255)',
+		'Answer' => 'Text'
+	];
+
+	private static $has_one = [
+		'Proposal' => 'Proposal'
+	];
+	
+}

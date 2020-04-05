@@ -9,6 +9,7 @@
 		<% include Header %>
 		<%-- include Header LogoURL='mysite/images/logo.jpg' --%>
 		<div class="layout">
+			$StatusMessage
 			$Layout
 		</div>
 		<% include Footer %>

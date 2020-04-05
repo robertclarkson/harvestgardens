@@ -114,3 +114,13 @@ footer a {
 .chicken-cam-section {
 	background-color: #f5f0e3;
 }
+
+.status-message {
+	margin-top: 15px;
+}
+
+.proposal-preview > .container{
+	border: 1px solid #ccc;
+    padding: 20px;
+    margin-top: 20px;
+}
