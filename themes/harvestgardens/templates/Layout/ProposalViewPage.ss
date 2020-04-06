@@ -10,7 +10,7 @@
 		<% if QnAs %>
 			<% loop QnAs %>
 			<div class="panel panel-default">
-			  	<div class="panel-heading">Q.<% if Questioner %>($Questioner.Name)<% end_if %> $Question</div>
+			  	<div class="panel-heading">Q.<% if Questioner %> ($Questioner.Name)<% end_if %> $Question</div>
 			  	<div class="panel-body">
 			  		A. (<% if not Answer %>This question has not been answered yet<% else %>$Up.Owner.Name<% end_if %>)
 			  		<% if not Answer && Up.OwnerID == Top.Member.CurrentMember.ID %>
