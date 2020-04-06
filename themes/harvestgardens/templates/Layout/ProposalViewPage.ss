@@ -67,7 +67,7 @@
 		$VoteForm
 		<% end_if %>
 
-		<h3>Results</h3>
+		<h3><% if Proposal.Decision %>Results<% else %>Voting in progress<% end_if %></h3>
 		<div class="results-container">
 			<table class="table">
 				<tr>
