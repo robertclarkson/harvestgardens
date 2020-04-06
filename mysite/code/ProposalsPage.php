@@ -95,21 +95,6 @@ class ProposalsPage_Controller extends Page_Controller {
 		}
 
 		$proposal = Session::get('proposal_'.$member->ID);
-		$questionForm = $this->QuestionForm();
-		$questionForm->Actions()->dataFieldByName('action_submitQuestion')->setDisabled(true);
-		foreach($questionForm->Fields() as $field) {
-			$field->setDisabled(true);
-		}
-		$voteForm = $this->VoteForm();
-		$voteForm->Actions()->dataFieldByName('action_submitVote')->setDisabled(true);
-		foreach($voteForm->Fields() as $field) {
-			$field->setDisabled(true);
-		}
-		$Form = $this->DecisionForm();
-		$decisionForm->Actions()->dataFieldByName('action_submitDecision')->setDisabled(true);
-		foreach($decisionForm->Fields() as $field) {
-			$field->setDisabled(true);
-		}
 
 		return $this->customise([
 			'Proposal' => $proposal,
@@ -120,13 +105,7 @@ class ProposalsPage_Controller extends Page_Controller {
 			'SubmitLink' => Controller::join_links(
 				$this->Link(),
 				'submit'
-			),
-			'canSeeQuestionForm' => true,
-			'canSeeVoteForm' => true,
-			'canSeeDecisionForm' => true,
-			'QuestionForm' => $questionForm,
-			'VoteForm' => $voteForm,
-			'DecisionForm' => $decisionForm,
+			)
 		])->renderWith(['ProposalPreviewPage', 'Page']);
 	}
 
