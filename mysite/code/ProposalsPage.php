@@ -15,7 +15,8 @@ class ProposalsPage_Controller extends Page_Controller {
 		'preview',
 		'QuestionForm',
 		'VoteForm',
-		'DecisionForm'
+		'DecisionForm',
+		'AnswerForm'
 	];
 	
 	public function loginLink() {
@@ -76,7 +77,7 @@ class ProposalsPage_Controller extends Page_Controller {
 	public function PreviewSubmit($data, $form) {
 		if(!$member = Member::currentUser()) {
 			//must be logged in to add a proposal
-			$form->setSessionData($data);
+			$form->loadDataFrom($data);
 			$formLink = $this->getFormLink();
 			return $this->redirect($formLink);
 		}
@@ -182,6 +183,7 @@ class ProposalsPage_Controller extends Page_Controller {
 		$fields = singleton('QnA')->getFrontEndFields();
 		$fields->removeByName('ProposalID');
 		$fields->removeByName('Answer');
+		$fields->removeByName('QuestionerID');
 		if($proposal=Proposal::get()->byID($this->request->Param('ID'))){
 			$fields->push(HiddenField::create('ProposalID', 'ProposalID')->setValue($proposal->ID));
 		}
@@ -263,18 +265,19 @@ class ProposalsPage_Controller extends Page_Controller {
 		$fields = singleton('QnA')->getFrontEndFields();
 		$fields->removeByName('ProposalID');
 		$fields->removeByName('Question');
+		$fields->removeByName('QuestionerID');
 		if($proposal=Proposal::get()->byID($this->request->Param('ID'))){
 			$fields->push(HiddenField::create('ProposalID', 'ProposalID')->setValue($proposal->ID));
 		}
 
 		$actions = new FieldList(
-			FormAction::create('submitQuestion', 'Submit')
+			FormAction::create('submitAnswer', 'Submit')
 		);
 
 		$required = new RequiredFields([
 			'Answer'
 		]);
-		$form = new Form($this, 'QuestionForm', $fields, $actions);
+		$form = new Form($this, 'AnswerForm', $fields, $actions);
 		$form->setValidator($required);
 
 		return $form;
@@ -285,9 +288,9 @@ class ProposalsPage_Controller extends Page_Controller {
 		if(
 			!isset($data['QuestionID']) || 
 				!$data['QuestionID'] || 
-				!$question = Question::get()->byID($data['QuestionID'])
+				!$question = QnA::get()->byID($data['QuestionID'])
 		) {
-			$form->setSessionData($data);
+			$form->loadDataFrom($data);
 			$this->setSessionMessage('danger', 'Question does not exist.');
 			return $this->redirect(Controller::join_links(
 				$this->Link(),
@@ -306,7 +309,6 @@ class ProposalsPage_Controller extends Page_Controller {
 			));
 		}
 		
-		$question = QnA::create();
 		$question->update($data);
 		$question->write();
 
@@ -360,7 +362,7 @@ class ProposalsPage_Controller extends Page_Controller {
 			return $this->redirect(Controller::join_links($this->Link(), 'view', $data['ProposalID']));
 		}
 		if(!$member = Member::currentUser()) {
-			$form->setSessionData($data);
+			$form->loadDataFrom($data);
 			$this->setSessionMessage('danger', 'You must be logged in to submit an answer.');
 			return $this->redirect(Controller::join_links(
 				$this->Link(),

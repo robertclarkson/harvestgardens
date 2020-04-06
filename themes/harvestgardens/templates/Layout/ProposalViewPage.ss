@@ -32,7 +32,7 @@
 							<% end_loop %>
 					<% end_with %>
 
-							<input type="hidden" name="ID" value="$ID" class="hidden" id="Form_QuestionForm_ID">
+							<input type="hidden" name="QuestionID" value="$ID" class="hidden" id="Form_QuestionForm_ID">
 
 					<% with $Top.AnswerForm %>
 							<div class="clear"><!-- --></div>
