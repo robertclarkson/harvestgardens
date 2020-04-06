@@ -110,7 +110,7 @@ class ProposalsPage_Controller extends Page_Controller {
 		}
 
 		return $this->customise([
-			'proposal' => $proposal,
+			'Proposal' => $proposal,
 			'BackToFormLink' => Controller::join_links(
 				$this->getFormLink(),
 				'?session=1'
