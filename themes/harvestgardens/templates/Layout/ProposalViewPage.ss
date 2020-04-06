@@ -86,10 +86,10 @@
 				</tr>
 				<tr>
 					<td>
-						<h3>Against</h3>
+						<h3>Against ($Proposal.AgainstVotes)</h3>
 					</td>
 					<td>
-						<h3>In favour of</h3>
+						<h3>In favour of ($Proposal.ForVotes)</h3>
 					</td>
 				</tr>
 				<tr>

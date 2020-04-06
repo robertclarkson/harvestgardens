@@ -17,4 +17,16 @@ class Proposal extends DataObject {
 		'Votes' => 'Vote'
 	];
 
+	public function ForVotes() {
+		return $this->Votes()->filter([
+			'Opinion' => ['I am in favour of the proposal', 'I am in favour of the proposal with the following conditions']
+		])->count();
+	}
+
+	public function AgainstVotes() {
+		return $this->Votes()->filter([
+			'Opinion' => ['I am against the proposal unless the following conditions are also met', 'I am against the proposal for the following reason']
+		])->count();
+	}
+
 }
