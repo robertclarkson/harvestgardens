@@ -19,7 +19,7 @@
 			<% loop PaginatedProposals %>
 			<a href="$Top.ViewLink($ID)">
 				<div class="panel panel-default proposal-list-box">
-				  	<div class="panel-heading">$Title (<% if Decision %>Decided<% else %>In progress of<% end_if %>) - $ForVotes For / $AgainstVotes Against</div>
+				  	<div class="panel-heading">$Title (<% if Decision %>Decided<% else %>In progress<% end_if %>) - $ForVotes For / $AgainstVotes Against</div>
 				  	<div class="panel-body">
 				    	$Description.LimitWordCountXML(15)
 				    	<p class="proposal-date">Proposed by $Owner.Name on $Created.Date</p>
