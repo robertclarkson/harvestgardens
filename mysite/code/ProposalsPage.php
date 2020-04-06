@@ -225,6 +225,7 @@ class ProposalsPage_Controller extends Page_Controller {
 		
 		$question = QnA::create();
 		$question->update($data);
+		$question->QuestionerID = Member::currentUser()->ID;
 		$question->write();
 
 		return $this->redirect(Controller::join_links(

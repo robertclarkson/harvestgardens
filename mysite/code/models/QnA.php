@@ -8,7 +8,8 @@ class QnA extends DataObject {
 	];
 
 	private static $has_one = [
-		'Proposal' => 'Proposal'
+		'Proposal' => 'Proposal',
+		'Questioner' => Member::class
 	];
 	
 	private static $summary_fields = [
