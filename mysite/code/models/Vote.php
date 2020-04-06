@@ -11,4 +11,10 @@ class Vote extends DataObject {
 		'Voter' => Member::class,
 		'Proposal' => 'Proposal'
 	];
+
+	private static $summary_fields = [
+		'Voter.Name',
+		'Opinion',
+		'Reason'
+	];
 }

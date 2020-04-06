@@ -11,4 +11,8 @@ class QnA extends DataObject {
 		'Proposal' => 'Proposal'
 	];
 	
+	private static $summary_fields = [
+		'Question',
+		'Answer'
+	];
 }
