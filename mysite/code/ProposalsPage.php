@@ -64,9 +64,11 @@ class ProposalsPage_Controller extends Page_Controller {
 			FormAction::create('PreviewSubmit', 'Preview')
 		);
 
-		$required = new RequiredFields([]);
+		$required = new RequiredFields([
+			'Title'
+		]);
 		$form = new Form($this, 'Form', $fields, $actions);
-		// $form->setValidator($required);
+		$form->setValidator($required);
 
 		return $form;
 	}
@@ -198,9 +200,11 @@ class ProposalsPage_Controller extends Page_Controller {
 			FormAction::create('submitQuestion', 'Submit')
 		);
 
-		$required = new RequiredFields([]);
+		$required = new RequiredFields([
+			'Question'
+		]);
 		$form = new Form($this, 'QuestionForm', $fields, $actions);
-		// $form->setValidator($required);
+		$form->setValidator($required);
 
 		return $form;
 	}
@@ -232,9 +236,11 @@ class ProposalsPage_Controller extends Page_Controller {
 			FormAction::create('submitVote', 'Submit')
 		);
 
-		$required = new RequiredFields([]);
+		$required = new RequiredFields([
+			'Opinion'
+		]);
 		$form = new Form($this, 'VoteForm', $fields, $actions);
-		// $form->setValidator($required);
+		$form->setValidator($required);
 
 		return $form;
 	}
@@ -272,9 +278,11 @@ class ProposalsPage_Controller extends Page_Controller {
 			FormAction::create('submitQuestion', 'Submit')
 		);
 
-		$required = new RequiredFields([]);
+		$required = new RequiredFields([
+			'Answer'
+		]);
 		$form = new Form($this, 'QuestionForm', $fields, $actions);
-		// $form->setValidator($required);
+		$form->setValidator($required);
 
 		return $form;
 	}
@@ -327,9 +335,11 @@ class ProposalsPage_Controller extends Page_Controller {
 			FormAction::create('submitConclusion', 'Submit')
 		);
 
-		$required = new RequiredFields([]);
+		$required = new RequiredFields([
+			'Conclusion'
+		]);
 		$form = new Form($this, 'ConclusionForm', $fields, $actions);
-		// $form->setValidator($required);
+		$form->setValidator($required);
 
 		return $form;
 	}
