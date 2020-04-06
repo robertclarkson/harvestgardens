@@ -170,22 +170,25 @@ class ProposalsPage_Controller extends Page_Controller {
 		if(!$proposal=Proposal::get()->byID($this->request->Param('ID'))){
 			return $this->httpError(404);
 		}
-		if(!$member = Member::currentUser()) {
-			return Security::permissionFailure();
-		}
 		$canSeeVoteForm = true;
 		$canSeeQuestionForm = true;
 		$canSeeConclusionForm = true;
-		if($proposal->Votes()->find('VoterID', $member->ID)){
-			$canSeeVoteForm = false;
-		}
-		if($proposal->Conclusion) {
+		if(!$member = Member::currentUser()) {
 			$canSeeVoteForm = false;
 			$canSeeQuestionForm = false;
 			$canSeeConclusionForm = false;
-		}
-		if($proposal->OwnerID != $member->ID) {
-			$canSeeConclusionForm = false;
+		} else {
+			if($proposal->Votes()->find('VoterID', $member->ID)){
+				$canSeeVoteForm = false;
+			}
+			if($proposal->Conclusion) {
+				$canSeeVoteForm = false;
+				$canSeeQuestionForm = false;
+				$canSeeConclusionForm = false;
+			}
+			if($proposal->OwnerID != $member->ID) {
+				$canSeeConclusionForm = false;
+			}
 		}
 		return $this->customise([
 			'Proposal' => $proposal,
