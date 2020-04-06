@@ -18,10 +18,11 @@
 		<% if PaginatedProposals %>
 			<% loop PaginatedProposals %>
 			<a href="$Top.ViewLink($ID)">
-				<div class="panel panel-default">
+				<div class="panel panel-default proposal-list-box">
 				  	<div class="panel-heading">$Title<% if Conclusion %> (Closed)<% end_if %></div>
 				  	<div class="panel-body">
 				    	$Description.LimitWordCountXML(15)
+				    	<p class="proposal-date">Proposed by $Owner.Name on $Created.Date</p>
 				  	</div>
 				</div>
 			</a>

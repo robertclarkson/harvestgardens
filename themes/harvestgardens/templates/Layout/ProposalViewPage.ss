@@ -4,6 +4,7 @@
 		<% with Proposal %>
 		<h1>Proposal</h1>
 		<h2>$Title</h2>
+		<p class="proposal-date">Proposed by $Owner.Name on $Created.Date</p>
 		<p>$Description</p>
 		<h3>Questions</h3>
 		<% if QnAs %>

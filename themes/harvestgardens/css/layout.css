@@ -124,3 +124,14 @@ footer a {
     padding: 20px;
     margin-top: 20px;
 }
+
+p.proposal-date {
+	font-size: 12px;
+	line-height: 16px;
+}
+
+.proposal-list-box .proposal-date {
+	margin-bottom: 0;
+	margin-top: 5px;
+
+}
