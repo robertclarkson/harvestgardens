@@ -202,7 +202,8 @@ class ProposalsPage_Controller extends Page_Controller {
 	}
 
 	public function submitQuestion($data, $form) {
-		$this->validateFormSubmission($data, $form);
+		$validate = $this->validateFormSubmission($data, $form);
+		if($validate->redirectURL) return $this->redirect($validate->redirectURL);
 		
 		$question = QnA::create();
 		$question->update($data);
@@ -239,7 +240,8 @@ class ProposalsPage_Controller extends Page_Controller {
 	}
 
 	public function submitVote($data, $form) {
-		$this->validateFormSubmission($data, $form);
+		$validate = $this->validateFormSubmission($data, $form);
+		if($validate->redirectURL) return $this->redirect($validate->redirectURL);
 		$proposal = Proposal::get()->byID($data['ProposalID']);
 		$member = Member::currentUser();
 		if($proposal->Votes()->find('VoterID', $member->ID)) {
@@ -284,7 +286,8 @@ class ProposalsPage_Controller extends Page_Controller {
 	}
 
 	public function submitAnswer($data, $form) {
-		$this->validateFormSubmission($data, $form);
+		$validate = $this->validateFormSubmission($data, $form);
+		if($validate->redirectURL) return $this->redirect($validate->redirectURL);
 		if(
 			!isset($data['QuestionID']) || 
 				!$data['QuestionID'] || 
@@ -340,7 +343,8 @@ class ProposalsPage_Controller extends Page_Controller {
 	}
 
 	public function submitDecision($data, $form) {
-		$this->validateFormSubmission($data, $form);
+		$validate = $this->validateFormSubmission($data, $form);
+		if($validate->redirectURL) return $this->redirect($validate->redirectURL);
 		$proposal = Proposal::get()->byID($data['ProposalID']);
 		$proposal->update($data);
 		$proposal->write();
@@ -353,34 +357,37 @@ class ProposalsPage_Controller extends Page_Controller {
 	}
 
 	public function validateFormSubmission($data, $form) {
+		$redirectURL = false;
 		if(!isset($data['ProposalID']) || !$data['ProposalID']) {
-			return $this->redirect(Controller::join_links($this->Link(), 'view'));
+			$redirectURL = Controller::join_links($this->Link(), 'view');
 		}
 		$proposal = Proposal::get()->byID($data['ProposalID']);
 		if(!$proposal) {
 			//if the proposal does not exist
-			return $this->redirect(Controller::join_links($this->Link(), 'view', $data['ProposalID']));
+			$redirectURL = Controller::join_links($this->Link(), 'view', $data['ProposalID']);
 		}
 		if(!$member = Member::currentUser()) {
 			$form->loadDataFrom($data);
 			$this->setSessionMessage('danger', 'You must be logged in to submit an answer.');
-			return $this->redirect(Controller::join_links(
+			$redirectURL = Controller::join_links(
 				$this->Link(),
 				'view',
 				$data['ProposalID']
-			));
+			);
 		}
 		if($proposal->Decision) {
 			//if there is a Decision
 			//cant submit a Decision
 			$this->setSessionMessage('danger', 'This proposal has been closed.');
-			return $this->redirect(Controller::join_links(
+			$redirectURL = Controller::join_links(
 				$this->Link(),
 				'view',
 				$data['ProposalID']
-			));
+			);
 		}
-		return true;
+		return new ArrayData([
+			'redirectURL' => $redirectURL
+		]);
 	}
 
 }
