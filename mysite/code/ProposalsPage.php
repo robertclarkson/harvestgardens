@@ -247,6 +247,7 @@ class ProposalsPage_Controller extends Page_Controller {
 
 	public function submitVote($data, $form) {
 		$this->validateFormSubmission($data, $form);
+		$proposal = Proposal::get()->byID($data['ProposalID']);
 		if($proposal->Votes()->find('VoterID', $member->ID)) {
 			//if the member has already voted
 			$form->loadDataFrom($data);
@@ -346,6 +347,7 @@ class ProposalsPage_Controller extends Page_Controller {
 
 	public function submitConclusion($data, $form) {
 		$this->validateFormSubmission($data, $form);
+		$proposal = Proposal::get()->byID($data['ProposalID']);
 		$proposal->update($data);
 		$proposal->write();
 
