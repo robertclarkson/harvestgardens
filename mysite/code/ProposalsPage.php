@@ -15,7 +15,7 @@ class ProposalsPage_Controller extends Page_Controller {
 		'preview',
 		'QuestionForm',
 		'VoteForm',
-		'ConclusionForm'
+		'DecisionForm'
 	];
 	
 	public function loginLink() {
@@ -56,7 +56,7 @@ class ProposalsPage_Controller extends Page_Controller {
 
 		$fields = singleton('Proposal')->getFrontEndFields();
 		$fields->removeByName('OwnerID');
-		$fields->removeByName('Conclusion');
+		$fields->removeByName('Decision');
 		if($proposal) {
 			$fields->setValues($proposal->toMap());
 		}
@@ -105,9 +105,9 @@ class ProposalsPage_Controller extends Page_Controller {
 		foreach($voteForm->Fields() as $field) {
 			$field->setDisabled(true);
 		}
-		$conclusionForm = $this->ConclusionForm();
-		$conclusionForm->Actions()->dataFieldByName('action_submitConclusion')->setDisabled(true);
-		foreach($conclusionForm->Fields() as $field) {
+		$Form = $this->DecisionForm();
+		$decisionForm->Actions()->dataFieldByName('action_submitDecision')->setDisabled(true);
+		foreach($decisionForm->Fields() as $field) {
 			$field->setDisabled(true);
 		}
 
@@ -123,10 +123,10 @@ class ProposalsPage_Controller extends Page_Controller {
 			),
 			'canSeeQuestionForm' => true,
 			'canSeeVoteForm' => true,
-			'canSeeConclusionForm' => true,
+			'canSeeDecisionForm' => true,
 			'QuestionForm' => $questionForm,
 			'VoteForm' => $voteForm,
-			'ConclusionForm' => $conclusionForm,
+			'DecisionForm' => $decisionForm,
 		])->renderWith(['ProposalPreviewPage', 'Page']);
 	}
 
@@ -172,29 +172,29 @@ class ProposalsPage_Controller extends Page_Controller {
 		}
 		$canSeeVoteForm = true;
 		$canSeeQuestionForm = true;
-		$canSeeConclusionForm = true;
+		$canSeeDecisionForm = true;
 		if(!$member = Member::currentUser()) {
 			$canSeeVoteForm = false;
 			$canSeeQuestionForm = false;
-			$canSeeConclusionForm = false;
+			$canSeeDecisionForm = false;
 		} else {
 			if($proposal->Votes()->find('VoterID', $member->ID)){
 				$canSeeVoteForm = false;
 			}
-			if($proposal->Conclusion) {
+			if($proposal->Decision) {
 				$canSeeVoteForm = false;
 				$canSeeQuestionForm = false;
-				$canSeeConclusionForm = false;
+				$canSeeDecisionForm = false;
 			}
 			if($proposal->OwnerID != $member->ID) {
-				$canSeeConclusionForm = false;
+				$canSeeDecisionForm = false;
 			}
 		}
 		return $this->customise([
 			'Proposal' => $proposal,
 			'canSeeQuestionForm' => $canSeeQuestionForm,
 			'canSeeVoteForm' => $canSeeVoteForm,
-			'canSeeConclusionForm' => $canSeeConclusionForm
+			'canSeeDecisionForm' => $canSeeDecisionForm
 		])->renderWith(['ProposalViewPage', 'Page']);
 
 	}
@@ -337,27 +337,27 @@ class ProposalsPage_Controller extends Page_Controller {
 		));
 	}
 
-	public function ConclusionForm() {
+	public function DecisionForm() {
 		$fields = FieldList::create();
-		$fields->push(TextareaField::create('Conclusion'));
+		$fields->push(TextareaField::create('Decision'));
 		if($proposal=Proposal::get()->byID($this->request->Param('ID'))){
 			$fields->push(HiddenField::create('ProposalID', 'ProposalID')->setValue($proposal->ID));
 		}
 
 		$actions = new FieldList(
-			FormAction::create('submitConclusion', 'Submit')
+			FormAction::create('submitDecision', 'Submit')
 		);
 
 		$required = new RequiredFields([
-			'Conclusion'
+			'Decision'
 		]);
-		$form = new Form($this, 'ConclusionForm', $fields, $actions);
+		$form = new Form($this, 'DecisionForm', $fields, $actions);
 		$form->setValidator($required);
 
 		return $form;
 	}
 
-	public function submitConclusion($data, $form) {
+	public function submitDecision($data, $form) {
 		$this->validateFormSubmission($data, $form);
 		$proposal = Proposal::get()->byID($data['ProposalID']);
 		$proposal->update($data);
@@ -388,9 +388,9 @@ class ProposalsPage_Controller extends Page_Controller {
 				$data['ProposalID']
 			));
 		}
-		if($proposal->Conclusion) {
-			//if there is a conclusion
-			//cant submit a conclusion
+		if($proposal->Decision) {
+			//if there is a Decision
+			//cant submit a Decision
 			$this->setSessionMessage('danger', 'This proposal has been closed.');
 			return $this->redirect(Controller::join_links(
 				$this->Link(),

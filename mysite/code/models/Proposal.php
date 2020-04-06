@@ -5,7 +5,7 @@ class Proposal extends DataObject {
 	private static $db = [
 		'Title' => 'Varchar(255)',
 		'Description' => 'Text',
-		'Conclusion' => 'Text'
+		'Decision' => 'Text'
 	];
 
 	private static $has_one = [

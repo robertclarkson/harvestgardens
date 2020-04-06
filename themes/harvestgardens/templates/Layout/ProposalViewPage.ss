@@ -89,7 +89,7 @@
 						<h3>Against</h3>
 					</td>
 					<td>
-						<h3>In favor of</h3>
+						<h3>In favour of</h3>
 					</td>
 				</tr>
 				<tr>
@@ -141,12 +141,12 @@
 			</table>
 		</div>
 
-		<% if canSeeConclusionForm %>
-		$ConclusionForm
+		<% if canSeeDecisionForm %>
+		$DecisionForm
 		<% end_if %>
-		<% if Proposal.Conclusion %>
-		<h3>Conclusion</h3>
-		<p>$Proposal.Conclusion</p>
+		<% if Proposal.Decision %>
+		<h3>Decision</h3>
+		<p>$Proposal.Decision</p>
 		<% end_if %>
 	</div>
 
