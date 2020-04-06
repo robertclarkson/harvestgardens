@@ -238,7 +238,7 @@ class ProposalsPage_Controller extends Page_Controller {
 		$fields = FieldList::create();
 		$fields->push(LiteralField::create('title','<h2>Vote on proposal</h2>'));
 		$fields->push(OptionsetField::create('Opinion', '', singleton('Vote')->dbObject('Opinion')->enumValues()));
-		$fields->push(TextField::create('Reason', 'Reason'));
+		$fields->push(TextareaField::create('Reason', 'Comments'));
 		if($proposal=Proposal::get()->byID($this->request->Param('ID'))){
 			$fields->push(HiddenField::create('ProposalID', 'ProposalID')->setValue($proposal->ID));
 		}

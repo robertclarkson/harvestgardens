@@ -76,7 +76,7 @@
 						<ul>
 							<% if Proposal.Votes.filter('Opinion', 'I am neither in favour of nor against the proposal') %>
 							<% loop Proposal.Votes.filter('Opinion', 'I am neither in favour of nor against the proposal') %>
-							<li>$Voter.Surname  <% if Reason %><br/>Reason: $Reason<% end_if %></li>
+							<li>$Voter.Surname  <% if Reason %><br/>Comments: $Reason<% end_if %></li>
 							<% end_loop %>
 							<% else %>
 							<li>-</li>
@@ -98,7 +98,7 @@
 						<ul>
 							<% if Proposal.Votes.filter('Opinion', 'I am in favour of the proposal') %>
 							<% loop Proposal.Votes.filter('Opinion', 'I am in favour of the proposal') %>
-							<li>$Voter.Surname  <% if Reason %><br/>Reason: $Reason<% end_if %></li>
+							<li>$Voter.Surname  <% if Reason %><br/>Comments: $Reason<% end_if %></li>
 							<% end_loop %>
 							<% else %>
 							<li>-</li>
@@ -108,7 +108,7 @@
 						<ul>
 							<% if Proposal.Votes.filter('Opinion', 'I am in favour of the proposal with the following conditions') %>
 							<% loop Proposal.Votes.filter('Opinion', 'I am in favour of the proposal with the following conditions') %>
-							<li>$Voter.Surname  <% if Reason %><br/>Reason: $Reason<% end_if %></li>
+							<li>$Voter.Surname  <% if Reason %><br/>Comments: $Reason<% end_if %></li>
 							<% end_loop %>
 							<% else %>
 							<li>-</li>
@@ -120,7 +120,7 @@
 						<ul>
 							<% if Proposal.Votes.filter('Opinion', 'I am against the proposal for the following reason') %>
 							<% loop Proposal.Votes.filter('Opinion', 'I am against the proposal for the following reason') %>
-							<li>$Voter.Surname  <% if Reason %><br/>Reason: $Reason<% end_if %></li>
+							<li>$Voter.Surname  <% if Reason %><br/>Comments: $Reason<% end_if %></li>
 							<% end_loop %>
 							<% else %>
 							<li>-</li>
@@ -130,7 +130,7 @@
 						<ul>
 							<% if Proposal.Votes.filter('Opinion', 'I am against the proposal unless the following conditions are also met') %>
 							<% loop Proposal.Votes.filter('Opinion', 'I am against the proposal unless the following conditions are also met') %>
-							<li>$Voter.Surname  <% if Reason %><br/>Reason: $Reason<% end_if %></li>
+							<li>$Voter.Surname  <% if Reason %><br/>Comments: $Reason<% end_if %></li>
 							<% end_loop %>
 							<% else %>
 							<li>-</li>
