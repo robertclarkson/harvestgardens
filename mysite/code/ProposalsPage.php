@@ -146,6 +146,14 @@ class ProposalsPage_Controller extends Page_Controller {
 		}
 
 		$proposal->write();
+		//creator of the proposal automatically vote for in favor of
+		//with a reason of "created this proposal"
+		$vote = Vote::create();
+		$vote->ProposalID = $proposal->ID;
+		$vote->VoterID = $member->ID;
+		$vote->Opinion = 'I am in favour of the proposal';
+		$vote->Reason = 'Created this proposal';
+		$vote->write();
 
 		return $this->redirect($this->Link());
 	}
