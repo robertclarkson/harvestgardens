@@ -8,8 +8,8 @@
 
 	<div class="typography" role="main">
 		<p>
-			<a class="btn btn-default" href="$SubmitLink">Submit</a>
 			<a class="btn btn-default" href="$BackToFormLink"><span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span> Go back</a>
+			<a class="btn btn-default" href="$SubmitLink">Publish this proposal</a>
 		</p>
 	</div>
 
