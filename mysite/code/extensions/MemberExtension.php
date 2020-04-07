@@ -7,7 +7,8 @@ class MemberExtension extends DataExtension {
 		'AgeGroup' => 'Enum("Under 25,25 to 40,4+")',
 		'JoinReason' => 'Text',
 		'Skills' => 'Text',
-		'VoluntaryDonation' => 'Varchar(127)'
+		'VoluntaryDonation' => 'Varchar(127)',
+		'OtherGardeners' => 'Text'
 
 	];
 
