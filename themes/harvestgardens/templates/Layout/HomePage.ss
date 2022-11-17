@@ -27,33 +27,7 @@
 		$Form
 			<p>&nbsp;</p>
 
-		<div class="chicken-cam-section">
-			<div class="col-sm-12">
-				<h2>Chicken Cam</h2>
-			</div>
-			<% if ChickenCamPage %>
-					<div class="col-sm-4">
-						<a href="$ChickenCamPage.Link">
-							<img src="$ChickenCamPage.ChickenCamImage" width="200" />
-						</a>
-					</div>
-					<div class="col-sm-8">
-						<h3>Cam Status: <a href="$ChickenCamPage.Link">Online</a></h3>
-						<p>Pecking in progress....</p>
-						<p>Click image for ultra zoom</p>
-					</div>
-			<% else %>
-					<div class="col-sm-4">
-						<img src="$ChickenCamPage.ChickenCamImage" width="200" />
-					</div>
-					<div class="col-sm-8">
-						<h3>Cam Status: OFFLINE</h3>
-						<p>Pecking Problem....</p>
-					</div>
-			<% end_if %>
-			<div class="clearfix"></div>
-			<p>&nbsp;</p>
-			<div class="clearfix"></div>
+		
 		</div>
 	</div>
 	<div class="col-sm-5" role="complementary">
