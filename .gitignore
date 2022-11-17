@@ -36,3 +36,16 @@ index.php
 install-frameworkmissing.html
 install.php
 web.config
+
+# SS 4
+/silverstripe-cache/
+/.env
+/vendor/
+/themes/simple/
+/_resources/
+/public/resources/
+/public/_resources/
+/.graphql-generated/
+/public/_graphql/
+/node_modules/
+/public/assets/.htaccess

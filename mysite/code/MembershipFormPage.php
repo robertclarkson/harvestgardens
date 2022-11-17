@@ -1,4 +1,11 @@
 <?php
+
+use SilverStripe\Control\HTTPRequest;
+use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
+use SilverStripe\ORM\FieldType\DBField;
+use SilverStripe\Security\Member;
+use SilverStripe\UserForms\Control\UserDefinedFormController;
+use SilverStripe\UserForms\Model\UserDefinedForm;
 class MembershipFormPage extends UserDefinedForm {
 
 	private static $db = array(
@@ -40,15 +47,15 @@ class MembershipFormPage extends UserDefinedForm {
     }
 
 }
-class MembershipFormPage_Controller extends UserDefinedForm_Controller {
+class MembershipFormPage_Controller extends UserDefinedFormController {
 
-	public function init() {
+	protected function init() {
 		parent::init();
 
 		
 	}
 
-	public function index() {
+	public function index(HTTPRequest $request = null) {
 		if(!Member::currentUser()) {
 			return $this->customise(
 				array('Title' => '', 

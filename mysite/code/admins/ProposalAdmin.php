@@ -1,5 +1,7 @@
 <?php
 
+use SilverStripe\Admin\ModelAdmin;
+
 class ProposalAdmin extends ModelAdmin {
 
 	private static $managed_models = [

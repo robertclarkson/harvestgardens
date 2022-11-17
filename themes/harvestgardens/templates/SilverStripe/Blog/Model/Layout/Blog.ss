@@ -1,6 +1,6 @@
-<% require themedCSS('blog', 'blog') %>
+<% require css('silverstripe/blog: client/dist/styles/main.css') %>
 <% if $Image %>
-	<div class="banner-image" style="background-image:url('$Image.Filename');"></div>
+	<div class="banner-image" style="background-image:url('$Image.URL');"></div>
 <% end_if %>
 <div class="container content">
 	<article class="col-xs-12">
@@ -27,7 +27,7 @@
 
 		<% if $PaginatedList.Exists %>
 			<% loop $PaginatedList %>
-				<% include PostSummary %>
+				<% include SilverStripe\\Blog\\PostSummary %>
 				<hr />
 			<% end_loop %>
 		<% else %>
@@ -39,8 +39,8 @@
 	$CommentsForm
 
 	<% with $PaginatedList %>
-		<% include Pagination %>
+		<% include SilverStripe\\Blog\\Pagination %>
 	<% end_with %>
 
-	<% include BlogSideBar %>
+	<% include SilverStripe\\Blog\\BlogSideBar %>
 </div>

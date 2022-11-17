@@ -1,4 +1,8 @@
 <?php
+
+use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
+use SilverStripe\Forms\TextareaField;
+
 class HomePage extends Page {
 
 	private static $db = array(
@@ -36,7 +40,7 @@ class HomePage extends Page {
 
 
 }
-class HomePage_Controller extends Page_Controller {
+class HomePage_Controller extends PageController {
 
 	public function ChickenCamPage() {
 		return ChickenCamPage::get()->first();

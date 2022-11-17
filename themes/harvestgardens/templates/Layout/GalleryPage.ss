@@ -5,8 +5,8 @@
 			<% loop $SortedImages %>
 			<div class="portfolio-item graphic-design">
 				<div class="he-wrap tpl6">
-				<a data-toggle="lightbox" data-gallery="example-gallery" href="$Filename" >
-					<img src="$CroppedImage(500,350).Filename" alt="">
+				<a data-toggle="lightbox" data-gallery="example-gallery" href="$URL" >
+					<img src="$Fill(500,350).URL" alt="">
 					<div class="he-view">
 						<div class="bg a0" data-animate="fadeIn">
 							<div class="dmbutton a2" data-animate="fadeInUp">

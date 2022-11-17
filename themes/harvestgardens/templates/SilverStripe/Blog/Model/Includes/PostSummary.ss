@@ -10,7 +10,7 @@
 	<% end_if %>
 	<p class="post-image">
 		<a href="$Link" title="<%t Blog.ReadMoreAbout "Read more about '{title}'..." title=$Title %>">
-			$FeaturedImage.setWidth(795)
+			$FeaturedImage.scaleWidth(795)
 		</a>
 	</p>
 

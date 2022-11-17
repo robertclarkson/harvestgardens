@@ -1,11 +1,20 @@
 <?php
 
+use SilverStripe\Assets\Image;
+use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\EmailField;
+use SilverStripe\Forms\TextField;
+use SilverStripe\Forms\HTMLEditor\HTMLEditorField;
+use SilverStripe\Forms\TextareaField;
+use SilverStripe\AssetAdmin\Forms\UploadField;
+use SilverStripe\ORM\DataExtension;
+
 class SiteConfigExtension extends DataExtension {
 
 
 	private static $db = array(
 	    // "last" => "Decimal(16,8)",
-	    // "date" => "SS_DateTime",
+	    // "date" => "Datetime",
 	    // "SiteWarning" => "HTMLText",
 	    "AdminEmail" => 'Varchar(127)',
 	    "Phone" => 'Varchar(127)',
@@ -20,7 +29,7 @@ class SiteConfigExtension extends DataExtension {
 	);
 
 	public static $has_one = array(
-        'Logo' => 'Image'
+        'Logo' => Image::class
     );
 
 	public function updateCMSFields(FieldList $fields) {

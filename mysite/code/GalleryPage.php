@@ -1,4 +1,8 @@
 <?php
+
+use SilverStripe\Assets\Image;
+use Bummzack\SortableFile\Forms\SortableUploadField;
+
 class GalleryPage extends Page {
 
 	private static $db = array(
@@ -9,7 +13,7 @@ class GalleryPage extends Page {
 	);
 
 	private static $many_many = array(
-		'Images' => 'Image'
+		'Images' => Image::class
 	);
 
 	private static $many_many_extraFields = array(
@@ -39,6 +43,6 @@ class GalleryPage extends Page {
     }
 
 }
-class GalleryPage_Controller extends Page_Controller {
+class GalleryPage_Controller extends PageController {
 
 }

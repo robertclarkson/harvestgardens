@@ -1,6 +1,6 @@
 
 <% if $Image %>
-	<div class="banner-image" style="background-image:url('$Image.Filename');"></div>
+	<div class="banner-image" style="background-image:url('$Image.URL');"></div>
 <% end_if %>
 <div class="container content">
 

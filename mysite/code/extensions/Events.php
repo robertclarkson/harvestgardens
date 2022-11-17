@@ -1,5 +1,7 @@
 <?php
 
+use SilverStripe\Blog\Model\Blog;
+
 class Events extends Blog {
 	
 	/**

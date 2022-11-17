@@ -1,5 +1,7 @@
 <?php
 
+use SilverStripe\ORM\DataExtension;
+
 class UserFormsExtension extends DataExtension {
 
 	public function updateFormFields($fields) {

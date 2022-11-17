@@ -1,11 +1,21 @@
 <?php
+
+use SilverStripe\AssetAdmin\Forms\UploadField;
+use SilverStripe\Assets\Image;
+use SilverStripe\Blog\Model\BlogPost;
+use SilverStripe\CMS\Controllers\ContentController;
+use SilverStripe\CMS\Model\SiteTree;
+use SilverStripe\Control\Session;
+use SilverStripe\ORM\FieldType\DBDatetime;
+use SilverStripe\View\ArrayData;
+use SilverStripe\View\Requirements;
 class Page extends SiteTree {
 
 	private static $db = array(
 	);
 
 	private static $has_one = array(
-		'Image' => 'Image'
+		'Image' => Image::class
 	);
 
 	public function getCMSFields() {
@@ -22,7 +32,7 @@ class Page extends SiteTree {
 
 
 }
-class Page_Controller extends ContentController {
+class PageController extends ContentController {
 
 	/**
 	 * An array of actions that can be accessed via a request. Each array element should be an action name, and the
@@ -42,7 +52,7 @@ class Page_Controller extends ContentController {
 	private static $allowed_actions = array (
 	);
 
-	public function init() {
+	protected function init() {
 		parent::init();
 		// You can include any CSS or JS required by your project here.
 		// See: http://doc.silverstripe.org/framework/en/reference/requirements
@@ -76,14 +86,15 @@ class Page_Controller extends ContentController {
 	}
 
 	public function UpcomingEvents() {
-		return Event::get()->filter('EventDate:GreaterThan', 'NOW')->sort('EventDate ASC');
+		return Event::get()->filter('EventDate:GreaterThan', DBDatetime::now()->format('yyyy-MM-dd'))->sort('EventDate ASC');
 	}
 
 	public function StatusMessage() {
-        if($message = Session::get('ActionMessage')){
-        	$status = Session::get('ActionStatus');
-            Session::clear('ActionStatus');
-            Session::clear('ActionMessage');
+		$session = $this->getRequest()->getSession();
+        if($message = $session->get('ActionMessage')){
+        	$status = $session->get('ActionStatus');
+            $session->clear('ActionStatus');
+            $session->clear('ActionMessage');
             
             $data = new ArrayData(array(
                 'Message' => $message, 
@@ -96,8 +107,9 @@ class Page_Controller extends ContentController {
 	}
 
 	public function setSessionMessage($status = null, $message = null){
-        Session::set('ActionStatus', $status);
-        Session::set('ActionMessage', $message);
+		$session = $this->getRequest()->getSession();
+        $session->set('ActionStatus', $status);
+        $session->set('ActionMessage', $message);
     }
 
 }

@@ -1,17 +1,28 @@
 {
-    "name": "silverstripe-themes/simple",
-    "description": "The SilverStripe simple theme (default SilverStripe 3 theme)",
+    "name": "silverstripe-themes/harvestgardens",
+    "description": "Harvest Gardens theme",
     "type": "silverstripe-theme",
     "keywords": ["silverstripe", "theme"],
     "license": "BSD-3-Clause",
     "authors": [
         {
-            "name": "Sara Tušar (Innovaif)",
-            "homepage": "http://www.saratusar.com"
+            "name": "Ones and Zeros",
+            "homepage": "http://onesandzeros.nz"
         }
     ],
     "require": {
         "composer/installers": "*",
-        "silverstripe/framework": ">=3.0"
+        "silverstripe/framework": ">=3.5"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "3.2.x-dev"
+        },
+        "expose": [
+            "css",
+            "images",
+            "js",
+            "fonts"
+        ]
     }
 }

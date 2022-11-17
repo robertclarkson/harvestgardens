@@ -1,10 +1,26 @@
 <?php
 
+use SilverStripe\Security\Security;
+use SilverStripe\Control\Controller;
+use SilverStripe\ORM\PaginatedList;
+use SilverStripe\Security\Member;
+use SilverStripe\Control\Session;
+use SilverStripe\Forms\FormAction;
+use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\RequiredFields;
+use SilverStripe\Forms\Form;
+use SilverStripe\Forms\HiddenField;
+use SilverStripe\Forms\LiteralField;
+use SilverStripe\Forms\OptionsetField;
+use SilverStripe\Forms\TextareaField;
+use SilverStripe\View\ArrayData;
+
+
 class ProposalsPage extends Page {
 	
 }
 
-class ProposalsPage_Controller extends Page_Controller {
+class ProposalsPage_Controller extends PageController {
 
 	private static $allowed_actions = [
 		'add',
@@ -21,7 +37,7 @@ class ProposalsPage_Controller extends Page_Controller {
 	
 	public function loginLink() {
 		$loginLink = Controller::join_links(
-			'Security',
+			Security::class,
 			'login',
 			'?BackURL='.$this->Link()
 		);
@@ -51,8 +67,9 @@ class ProposalsPage_Controller extends Page_Controller {
 
 	public function Form() {
 		$proposal = null;
+		$session = $this->getRequest()->getSession();
 		if($this->request->getVar('session')) {
-			$proposal = Session::get('proposal_'.Member::currentUser()->ID);
+			$proposal = $session->get('proposal_'.Member::currentUser()->ID);
 		}
 
 		$fields = singleton('Proposal')->getFrontEndFields();
@@ -68,7 +85,7 @@ class ProposalsPage_Controller extends Page_Controller {
 		$required = new RequiredFields([
 			'Title'
 		]);
-		$form = new Form($this, 'Form', $fields, $actions);
+		$form = new Form($this, Form::class, $fields, $actions);
 		$form->setValidator($required);
 
 		return $form;
@@ -85,7 +102,8 @@ class ProposalsPage_Controller extends Page_Controller {
 		$proposal->update($data);
 		$proposal->OwnerID = $member->ID;
 
-		Session::set('proposal_'.$member->ID, $proposal);
+		$session = $this->getRequest()->getSession();
+		$session->set('proposal_'.$member->ID, $proposal);
 
 		return $this->redirect($this->Link('preview'));
 	}
@@ -95,7 +113,8 @@ class ProposalsPage_Controller extends Page_Controller {
 			return Security::permissionFailure();
 		}
 
-		$proposal = Session::get('proposal_'.$member->ID);
+		$session = $this->getRequest()->getSession();
+		$proposal = $session->get('proposal_'.$member->ID);
 
 		return $this->customise([
 			'Proposal' => $proposal,
@@ -115,7 +134,8 @@ class ProposalsPage_Controller extends Page_Controller {
 			return Security::permissionFailure();
 		}
 
-		if(!$proposal = Session::get('proposal_'.Member::currentUser()->ID)){
+		$session = $this->getRequest()->getSession();
+		if(!$proposal = $session->get('proposal_'.Member::currentUser()->ID)){
 			//if there is no proposal in session
 			//go back to the form
 			$this->Form()->sessionMessage(

@@ -1,4 +1,7 @@
 <?php
+
+use SilverStripe\Forms\TextField;
+
 class ChickenCamPage extends Page {
 
 	private static $db = array(
@@ -42,6 +45,6 @@ class ChickenCamPage extends Page {
 	}
 
 }
-class ChickenCamPage_Controller extends Page_Controller {
+class ChickenCamPage_Controller extends PageController {
 
 }

@@ -1,6 +1,6 @@
 
 <% if $Image %>
-	<div class="banner-image" style="background-image:url('$Image.Filename');">
+	<div class="banner-image" style="background-image:url('$Image.URL');">
 		<div class="overlap">
 			<div class="container">
 				

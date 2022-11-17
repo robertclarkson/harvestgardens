@@ -1,4 +1,10 @@
 <?php 
+use SilverStripe\Control\Email\Email;
+use SilverStripe\UserForms\Model\Submission\SubmittedForm;
+use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
+use SilverStripe\ORM\DataExtension;
+
 
 class MemberExtension extends DataExtension {
 	public static $db = [

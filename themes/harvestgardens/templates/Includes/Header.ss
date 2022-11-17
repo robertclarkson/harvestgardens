@@ -10,7 +10,7 @@
 	        <span class="icon-bar"></span>
 	      </button>
 	      <a class="logo navbar-brand" href="$BaseHref">
-	      	<img class="logo" src="$SiteConfig.Logo.Filename" /> 
+	      	<img class="logo" src="$SiteConfig.Logo.URL" /> 
 	      </a>
 	      <a class="navbar-brand title" href="$BaseHref">
 	      	$SiteConfig.Title<br />

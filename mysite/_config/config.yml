@@ -1,41 +1,24 @@
----
-Name: mysite
-After:
-  - 'framework/*'
-  - 'cms/*'
----
-# YAML configuration for SilverStripe
-# See http://doc.silverstripe.org/framework/en/topics/configuration
-# Caution: Indentation through two spaces, not tabs
-SSViewer:
-  theme: 'simple'
-Debug:
+SilverStripe\View\SSViewer:
+  theme: harvestgardens
+SilverStripe\Dev\Debug:
   friendly_error_httpcode: true
-
-
-SiteConfig:
+SilverStripe\SiteConfig\SiteConfig:
   extensions:
     - SiteConfigExtension
-
-
-UserForm:
+SilverStripe\UserForms\Form\UserForm:
   extensions:
     - UserFormsExtension
-
-
-Member:
+SilverStripe\Security\Member:
   extensions:
     - MemberExtension
-
-FormSpamProtectionExtension:
-    default_spam_protector: NocaptchaProtector
-
+SilverStripe\SpamProtection\Extension\FormSpamProtectionExtension:
+  default_spam_protector: NocaptchaProtector
 NocaptchaField:
-    site_key: "6LeDbwgUAAAAAJXomkbPPfADj4HGvV8W2d0Xu6CU" #Your site key (required)
-    secret_key: "6LeDbwgUAAAAAG-7OXT6IiD9xssCttUKKv-0LqXC" #Your secret key (required)
-    verify_ssl: true #Allows you to disable php-curl's SSL peer verification by setting this to false (optional, defaults to true)
-    default_theme: "light" #Default theme color (optional, light or dark, defaults to light)
-    default_type: "image" #Default captcha type (optional, image or audio, defaults to image)
-    default_size: "normal" #Default size (optional, normal or compact, defaults to normal)
-    proxy_server: "" #Your proxy server address (optional)
-    proxy_auth: "" #Your proxy server authentication information (optional)
+  site_key: 6LeDbwgUAAAAAJXomkbPPfADj4HGvV8W2d0Xu6CU
+  secret_key: 6LeDbwgUAAAAAG-7OXT6IiD9xssCttUKKv-0LqXC
+  verify_ssl: true
+  default_theme: light
+  default_type: image
+  default_size: normal
+  proxy_server: ''
+  proxy_auth: ''

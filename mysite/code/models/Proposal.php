@@ -1,5 +1,8 @@
 <?php
 
+use SilverStripe\Security\Member;
+use SilverStripe\ORM\DataObject;
+
 class Proposal extends DataObject {
 	
 	private static $db = [
