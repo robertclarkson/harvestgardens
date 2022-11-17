@@ -1,4 +1,4 @@
-<% require themedCSS('blog', 'blog') %>
+<% require css('silverstripe/blog: client/dist/styles/main.css') %>
 
 <% if $Image %>
 	<div class="banner-image" style="background-image:url('$Image.URL');"></div>
@@ -14,7 +14,7 @@
 
 			<div class="content">$Content</div>
 
-			<% include EntryMeta %>
+			<% include SilverStripe\\Blog\\EntryMeta %>
 		</article>
 
 		$Form
@@ -22,4 +22,4 @@
 	</div>
 </div>
 
-<% include BlogSideBar %>
+<% include SilverStripe\\Blog\\BlogSideBar %>
