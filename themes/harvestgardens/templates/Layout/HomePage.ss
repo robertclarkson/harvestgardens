@@ -27,7 +27,11 @@
 		$Form
 			<p>&nbsp;</p>
 
-		
+		<div class="chicken-cam-section">
+			
+			<div class="clearfix"></div>
+			<p>&nbsp;</p>
+			<div class="clearfix"></div>
 		</div>
 	</div>
 	<div class="col-sm-5" role="complementary">
