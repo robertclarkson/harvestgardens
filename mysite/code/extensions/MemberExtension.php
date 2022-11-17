@@ -1,9 +1,10 @@
 <?php 
 use SilverStripe\Control\Email\Email;
-use SilverStripe\UserForms\Model\Submission\SubmittedForm;
 use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
 use SilverStripe\ORM\DataExtension;
+use SilverStripe\UserForms\Model\Submission\SubmittedForm;
 
 
 class MemberExtension extends DataExtension {
@@ -39,7 +40,7 @@ class MemberExtension extends DataExtension {
 
 	public function updateCMSFields(FieldList $fields) {
 
-		$gridfield = Gridfield::create('Submissions', 'Submissions', $this->getSubmissions(), GridFieldConfig_RecordEditor::create());
+		$gridfield = GridField::create('Submissions', 'Submissions', $this->getSubmissions(), GridFieldConfig_RecordEditor::create());
 		$fields->addFieldToTab('Root.Submissions', $gridfield);
 	}
 }
