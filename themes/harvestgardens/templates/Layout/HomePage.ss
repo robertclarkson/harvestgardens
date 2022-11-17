@@ -15,34 +15,7 @@
 						<p>No upcoming events scheduled</p>
 					<% end_if %>
 				</div>
-				<div class="col-sm-4 col-md-3 col-xs-6 pull-right overlay">
-					<div class="chicken-cam-section">
-						<div class="col-sm-12">
-							<h2>Chicken Cam</h2>
-						</div>
-						<% if ChickenCamPage %>
-							<div class="col-sm-12">
-								<a href="$ChickenCamPage.Link">
-									<img src="$ChickenCamPage.ChickenCamImage" width="200" />
-								</a>
-							</div>
-							<div class="col-sm-12">
-								<h3>Status: <a href="$ChickenCamPage.Link">Online</a></h3>
-								<p>Pecking in progress....</p>
-								<p>Click image for ultra zoom</p>
-							</div>
-						<% else %>
-							<div class="col-sm-12">
-								<img src="$Themedir/images/Broken-Egg-Shell.jpg" width="200" />
-							</div>
-							<div class="col-sm-12">
-								<h3>Status: OFFLINE</h3>
-								<p>Pecking Problem....</p>
-							</div>
-						<% end_if %>
-						<div class="clearfix"></div>
-					</div>
-				</div>
+				
 			</div>
 			
 		</div>
